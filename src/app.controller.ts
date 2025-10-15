@@ -7,6 +7,7 @@ import {
 	UseFilters,
 	ValidationPipe,
 	UsePipes,
+	Get,
 } from "@nestjs/common";
 import { RegisterUserUseCase } from "./application/use-cases/register-user.use-case";
 import { LoginUserUseCase } from "./application/use-cases/login-user.use-case";
@@ -21,6 +22,11 @@ export class AppController {
 		private readonly registerUserUseCase: RegisterUserUseCase,
 		private readonly loginUserUseCase: LoginUserUseCase,
 	) {}
+	
+	@Get()
+	async getHello(): Promise<string> {
+		return "Hello World!";
+	}
 
 	@Post("register")
 	@UsePipes(new ValidationPipe({ transform: true, whitelist: true }))
